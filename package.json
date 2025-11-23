@@ -1,0 +1,47 @@
+{
+  "name": "@parseysharp/parseyscript-effect",
+  "version": "1.0.0",
+  "description": "Pipeable Effect helpers for @parseysharp/parseyscript (Option / Either combinators).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest"
+  },
+  "keywords": [
+    "typescript",
+    "parser",
+    "parsing",
+    "types",
+    "error-reporting",
+    "effect",
+    "either",
+    "option",
+    "pipeable"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parseysharp/ParseyScript-Effect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parseysharp/ParseyScript-Effect/issues"
+  },
+  "homepage": "https://github.com/parseysharp/ParseyScript-Effect#readme",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@parseysharp/parseyscript": "^1.0.1",
+    "effect": "^3.19.6"
+  },
+  "devDependencies": {
+    "@parseysharp/parseyscript": "^1.0.1",
+    "effect": "^3.19.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  }
+}
