@@ -54,10 +54,7 @@ describe("greet", () => {
     };
 
     var result = parser.pipe(
-      ParseEffect.parseEither(
-        P.Navigator.unknown(),
-        P.Maybe.fromNullable(objInput)
-      )
+      ParseEffect.parseEither(P.Navigator.unknown(), O.fromNullable(objInput))
     );
     console.log(result);
 
@@ -93,10 +90,7 @@ describe("greet", () => {
       },
     ];
     const result2 = seqParser.pipe(
-      ParseEffect.parseEither(
-        P.Navigator.unknown(),
-        P.Maybe.fromNullable(seqInput)
-      )
+      ParseEffect.parseEither(P.Navigator.unknown(), O.fromNullable(seqInput))
     );
     console.log(result2);
   });

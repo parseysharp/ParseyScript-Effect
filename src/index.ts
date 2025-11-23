@@ -1,10 +1,9 @@
 import type {
   FmtParseError,
-  Maybe,
   Navigator,
   ParseResult,
 } from "@parseysharp/parseyscript";
-import { Parse } from "@parseysharp/parseyscript";
+import { Maybe, Parse } from "@parseysharp/parseyscript";
 import { Either, Option } from "effect";
 
 const maybeToOption = <A>(maybe: Maybe<A>): Option.Option<A> =>
@@ -12,6 +11,14 @@ const maybeToOption = <A>(maybe: Maybe<A>): Option.Option<A> =>
     onNothing: () => Option.none(),
     onJust: (x: A) => Option.some(x),
   });
+
+const maybeFromOption = <A>(option: Option.Option<A>): Maybe<A> =>
+  option.pipe(
+    Option.match({
+      onNone: () => Maybe.nothing(),
+      onSome: (x: A) => Maybe.just(x),
+    })
+  );
 
 const parseResultToEither = <A, E>(
   result: ParseResult<A, E>
@@ -31,7 +38,7 @@ export const ParseEffect = {
       p.maybeAt(head, tail).pipe(Parse.map(maybeToOption)),
 
   parseEither:
-    <B>(nav: Navigator<B>, x: Maybe<B>) =>
+    <B>(nav: Navigator<B>, x: Option.Option<B>) =>
     <A>(p: Parse<A>): Either.Either<A, FmtParseError[]> =>
-      parseResultToEither(p.parse(nav, x)),
+      parseResultToEither(p.parse(nav, maybeFromOption(x))),
 };
